@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIVINE NARRATIVE</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070f;--surface:#0e0e1a;--card:#131320;--border:#1c1c2e;--border2:#26263d;
+  --text:#eceaf5;--muted:rgba(236,234,245,0.52);--dim:rgba(236,234,245,0.22);
+  --accent:#c8ff00;--accent2:#ff3c6e;--accent3:#00d4ff;--warn:#ffb347;--purple:#c084fc;
+  --mono:"DM Mono",monospace;--head:"Bebas Neue",sans-serif;--body:"Barlow Condensed",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1000;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");opacity:.35}
+header{position:relative;z-index:10;padding:20px 28px 16px;border-bottom:1px solid var(--border2);
+  display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  background:linear-gradient(180deg,#0a0a14 0%,transparent 100%)}
+.logo-block{display:flex;flex-direction:column;gap:2px}
+.logo-eye{font-family:var(--mono);font-size:9px;letter-spacing:.35em;color:var(--dim);text-transform:uppercase}
+.logo-eye span{color:var(--accent)}
+.logo-title{font-family:var(--head);font-size:46px;line-height:.85;letter-spacing:.02em}
+.logo-title em{color:var(--accent);font-style:normal}
+.logo-sub{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em;margin-top:4px}
+.lang-row{display:flex;gap:5px}
+.lang-btn{background:transparent;border:1px solid var(--border2);border-radius:5px;
+  padding:5px 12px;font-family:var(--mono);font-size:10px;color:var(--muted);cursor:pointer;transition:all .12s}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:500}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:28px 24px 52px}
+.section-label{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--dim);
+  text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:"";flex:1;height:1px;background:var(--border2)}
+.tip-box{background:rgba(200,255,0,.04);border:1px solid rgba(200,255,0,.12);border-radius:8px;
+  padding:9px 14px;margin-bottom:10px;font-size:13px;color:var(--muted);line-height:1.55}
+.tip-box strong{color:var(--accent)}
+textarea{width:100%;background:var(--card);border:1px solid var(--border2);border-radius:10px;
+  padding:16px;font-family:var(--mono);font-size:12px;color:var(--text);
+  resize:vertical;min-height:180px;outline:none;line-height:1.65;transition:border-color .15s}
+textarea:focus{border-color:rgba(200,255,0,.35)}
+textarea::placeholder{color:var(--dim)}
+.input-meta{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.char-count{font-family:var(--mono);font-size:10px;color:var(--dim)}
+.btn-analyse{background:var(--accent);color:#000;border:none;border-radius:8px;
+  padding:13px 32px;font-family:var(--head);font-size:20px;letter-spacing:.06em;cursor:pointer;transition:all .12s}
+.btn-analyse:hover{background:#d4ff1a;transform:translateY(-1px)}
+.btn-analyse:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-clear{background:transparent;border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:9px 16px;font-family:var(--mono);font-size:11px;cursor:pointer;transition:all .12s}
+.btn-clear:hover{border-color:var(--accent2);color:var(--accent2)}
+.progress-wrap{height:2px;background:var(--border2);border-radius:2px;margin:16px 0;overflow:hidden;display:none}
+.progress-fill{height:100%;background:var(--accent);border-radius:2px;width:0%;transition:width .3s ease;box-shadow:0 0 8px var(--accent)}
+#results{display:none}
+.layer-card{background:var(--card);border:1px solid var(--border2);border-radius:12px;
+  padding:18px 20px;margin-bottom:10px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.layer-card.visible{opacity:1;transform:none}
+.layer-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.layer-icon{font-size:17px}
+.layer-title{font-family:var(--head);font-size:21px;letter-spacing:.04em}
+.layer-score{margin-left:auto;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:20px}
+.score-low{background:rgba(200,255,0,.1);color:var(--accent);border:1px solid rgba(200,255,0,.2)}
+.score-med{background:rgba(255,179,71,.1);color:var(--warn);border:1px solid rgba(255,179,71,.2)}
+.score-high{background:rgba(255,60,110,.1);color:var(--accent2);border:1px solid rgba(255,60,110,.2)}
+.finding{display:flex;gap:10px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.55}
+.finding:last-child{border-bottom:none}
+.finding-icon{font-size:11px;margin-top:3px;flex-shrink:0;opacity:.7}
+.finding-text{color:var(--muted);flex:1}
+.finding-text strong{color:var(--text);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:20px;letter-spacing:.03em}
+.chip-fear{background:rgba(255,60,110,.12);color:#ff8aaa;border:1px solid rgba(255,60,110,.2)}
+.chip-anger{background:rgba(255,140,0,.12);color:#ffb347;border:1px solid rgba(255,140,0,.2)}
+.chip-hope{background:rgba(200,255,0,.1);color:var(--accent);border:1px solid rgba(200,255,0,.18)}
+.chip-vague{background:rgba(0,212,255,.1);color:var(--accent3);border:1px solid rgba(0,212,255,.18)}
+.chip-enemy{background:rgba(180,60,255,.12);color:#c084fc;border:1px solid rgba(180,60,255,.2)}
+.chip-euphemism{background:rgba(100,100,180,.12);color:#a5b4fc;border:1px solid rgba(100,100,180,.2)}
+.chip-shame{background:rgba(255,100,60,.12);color:#fb923c;border:1px solid rgba(255,100,60,.2)}
+.chip-urgency{background:rgba(255,60,110,.15);color:#ff3c6e;border:1px solid rgba(255,60,110,.25)}
+.chip-war{background:rgba(255,60,60,.12);color:#fca5a5;border:1px solid rgba(255,60,60,.2)}
+.chip-water{background:rgba(0,150,255,.12);color:#7dd3fc;border:1px solid rgba(0,150,255,.2)}
+.chip-disease{background:rgba(150,255,100,.12);color:#86efac;border:1px solid rgba(150,255,100,.2)}
+.chip-animal{background:rgba(255,200,0,.12);color:#fde68a;border:1px solid rgba(255,200,0,.2)}
+.chip-machine{background:rgba(150,150,255,.12);color:#c7d2fe;border:1px solid rgba(150,150,255,.2)}
+.chip-repeat{background:rgba(200,255,0,.15);color:var(--accent);border:1px solid rgba(200,255,0,.25);font-weight:500}
+.chip-passive{background:rgba(255,179,71,.12);color:var(--warn);border:1px solid rgba(255,179,71,.2)}
+.chip-modal-certain{background:rgba(255,60,110,.12);color:#ff8aaa;border:1px solid rgba(255,60,110,.2)}
+.chip-modal-uncertain{background:rgba(0,212,255,.1);color:var(--accent3);border:1px solid rgba(0,212,255,.18)}
+.chip-claim{background:rgba(200,255,0,.08);color:var(--accent);border:1px solid rgba(200,255,0,.15);cursor:pointer}
+.chip-claim:hover{background:rgba(200,255,0,.18)}
+.bar-meter{margin:8px 0}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.bar-label{color:var(--muted);min-width:130px;font-size:12px;font-family:var(--mono)}
+.bar-track{flex:1;height:5px;background:var(--border2);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;transition:width .8s ease}
+.bar-val{font-family:var(--mono);font-size:10px;color:var(--dim);min-width:36px;text-align:right}
+.struct-blocks{display:flex;gap:3px;margin:8px 0;flex-wrap:wrap}
+.struct-block{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;color:rgba(0,0,0,.7);font-weight:600;flex-shrink:0}
+.voice-item{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}
+.voice-item:last-child{border-bottom:none}
+.voice-bar{flex:1;height:4px;background:var(--border2);border-radius:4px;overflow:hidden}
+.voice-fill{height:100%;background:var(--accent3);border-radius:4px}
+.voice-name{color:var(--text);min-width:140px;font-size:12px;font-family:var(--mono)}
+.voice-count{color:var(--dim);font-family:var(--mono);font-size:10px;min-width:24px;text-align:right}
+.bubble-cloud{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+.bubble{border-radius:20px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);color:var(--text);font-weight:500;white-space:nowrap;padding:4px 10px}
+.heartbeat{display:flex;gap:2px;align-items:flex-end;height:40px;margin:10px 0;flex-wrap:wrap}
+.hb-bar{border-radius:2px 2px 0 0;background:var(--accent3);flex-shrink:0;width:6px;transition:height .6s ease;opacity:.7}
+.claim-card{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:10px 14px;margin-bottom:7px}
+.claim-num{font-family:var(--head);font-size:16px;color:var(--accent);margin-bottom:4px}
+.claim-text{font-size:13px;color:var(--text);margin-bottom:8px;line-height:1.5;font-style:italic}
+.claim-links{display:flex;flex-wrap:wrap;gap:5px}
+.claim-link{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:20px;text-decoration:none;transition:all .12s;border:1px solid var(--border2);color:var(--muted)}
+.claim-link:hover{border-color:var(--accent);color:var(--accent)}
+.ingroup-display{display:flex;gap:10px;margin:10px 0;align-items:stretch}
+.ingroup-side{flex:1;border-radius:8px;padding:10px 12px;font-size:12px}
+.ingroup-we{background:rgba(200,255,0,.06);border:1px solid rgba(200,255,0,.15)}
+.ingroup-they{background:rgba(255,60,110,.06);border:1px solid rgba(255,60,110,.15)}
+.ingroup-label{font-family:var(--head);font-size:16px;margin-bottom:6px;letter-spacing:.04em}
+.ingroup-we .ingroup-label{color:var(--accent)}
+.ingroup-they .ingroup-label{color:var(--accent2)}
+.ingroup-words{display:flex;flex-wrap:wrap;gap:4px}
+.ingroup-word{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:20px;color:var(--muted);background:var(--border);border:1px solid var(--border2)}
+.conclude-section{background:var(--card);border:1px solid rgba(200,255,0,.18);border-radius:12px;
+  padding:20px;margin:20px 0;text-align:center}
+.conclude-title{font-family:var(--head);font-size:28px;letter-spacing:.04em;margin-bottom:6px}
+.conclude-sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+.conclude-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.conclude-btn{border:none;border-radius:8px;padding:11px 24px;font-family:var(--head);
+  font-size:18px;cursor:pointer;transition:all .12s;letter-spacing:.04em}
+.cb-neutral{background:rgba(0,212,255,.12);color:var(--accent3);border:1px solid rgba(0,212,255,.25)}
+.cb-guided{background:rgba(255,179,71,.12);color:var(--warn);border:1px solid rgba(255,179,71,.25)}
+.cb-manipulated{background:rgba(255,60,110,.12);color:var(--accent2);border:1px solid rgba(255,60,110,.25)}
+.conclude-btn:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.conclude-btn.selected{transform:scale(1.05);filter:brightness(1.3)}
+.verdict-section{display:none;background:var(--card);border:1px solid var(--border2);
+  border-radius:12px;padding:20px;margin-bottom:20px}
+.verdict-section.show{display:block}
+.verdict-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.verdict-icon{font-size:28px}
+.verdict-title{font-family:var(--head);font-size:32px;letter-spacing:.04em}
+.verdict-score-big{font-family:var(--head);font-size:56px;line-height:1;margin-left:auto}
+.c-neutral{color:var(--accent3)}.c-guided{color:var(--warn)}.c-manip{color:var(--accent2)}
+.verdict-body{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:12px}
+.verdict-compare{background:var(--surface);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px}
+.verdict-compare strong{color:var(--text)}
+.privacy-note{text-align:center;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:32px;padding-top:16px;border-top:1px solid var(--border)}
+.privacy-note span{color:var(--accent)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--accent);color:#000;font-family:var(--mono);font-size:11px;
+  letter-spacing:.1em;padding:7px 18px;border-radius:20px;opacity:0;transition:all .25s;z-index:9999;pointer-events:none;font-weight:500}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:600px){header{padding:14px 16px 12px}.logo-title{font-size:32px}main{padding:16px 14px 36px}.conclude-btns{flex-direction:column}.conclude-btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-block">
+    <span class="logo-eye">DIVINE MONDAY — <span>STUDIO TOOLS</span></span>
+    <div class="logo-title">DIVINE <em>NARRATIVE</em></div>
+    <div class="logo-sub" id="logo-sub">Every text tells more than it says.</div>
+  </div>
+  <div class="lang-row">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('nl')">NL</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+  </div>
+</header>
+<main>
+  <div style="margin-bottom:20px">
+    <div class="section-label" id="lbl-input">Input</div>
+    <div class="tip-box"><strong id="tip-title">Tip:</strong> <span id="tip-text">Paste any article, speech, or post. For videos — YouTube → ··· → Show transcript → copy all → paste here.</span></div>
+    <textarea id="input-text" rows="8" placeholder="Paste your text here..." oninput="onInput()"></textarea>
+    <div class="input-meta">
+      <span class="char-count" id="char-count">0 words</span>
+      <div style="display:flex;gap:8px">
+        <button class="btn-clear" id="btn-clear" onclick="clearAll()">Clear</button>
+        <button class="btn-analyse" id="btn-analyse" onclick="analyse()" disabled>Analyse</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap" id="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+  <div id="results">
+    <div id="layer-cards"></div>
+    <div class="conclude-section" id="conclude-section">
+      <div class="conclude-title" id="conclude-title">What do YOU conclude?</div>
+      <div class="conclude-sub" id="conclude-sub">Form your own opinion first — then see what the mechanical analysis found.</div>
+      <div class="conclude-btns">
+        <button class="conclude-btn cb-neutral" id="cb-neutral" onclick="userConcludes('neutral')">Neutral</button>
+        <button class="conclude-btn cb-guided" id="cb-guided" onclick="userConcludes('guided')">Guided</button>
+        <button class="conclude-btn cb-manipulated" id="cb-manipulated" onclick="userConcludes('manipulated')">Manipulated</button>
+      </div>
+    </div>
+    <div class="verdict-section" id="verdict-section">
+      <div class="verdict-header">
+        <div class="verdict-icon" id="verdict-icon"></div>
+        <div class="verdict-title" id="verdict-title"></div>
+        <div class="verdict-score-big" id="verdict-score-big"></div>
+      </div>
+      <div class="verdict-body" id="verdict-body"></div>
+      <div class="verdict-compare" id="verdict-compare"></div>
+    </div>
+    <div class="privacy-note"><span>🔒</span> <span id="privacy-text">Your text never leaves your browser. No servers, no storage, no tracking. Fully mechanical.</span></div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+// ═══════════════════════════════════════════════════
+// DIVINE NARRATIVE 2.0 — Complete Mechanical Analyser
+// 17 layers · 4 languages · No AI · No servers
+// ═══════════════════════════════════════════════════
+
+let currentLang = 'en';
+let lastResult = null;
+let userChoice = null;
+
+// ─── UI STRINGS ─────────────────────────────────────
+const UI = {
+  en:{
+    logoSub:'Every text tells more than it says.',
+    tipTitle:'Tip:',tipText:'Paste any article, speech, or post. For videos — YouTube → ··· → Show transcript → copy all → paste here.',
+    lblInput:'Input',btnClear:'Clear',btnAnalyse:'Analyse',btnAnalysing:'Analysing...',words:'words',
+    concludeTitle:'What do YOU conclude?',concludeSub:'Form your own opinion first — then see what the mechanical analysis found.',
+    cbNeutral:'Neutral',cbGuided:'Guided',cbManipulated:'Manipulated',
+    privacyText:'Your text never leaves your browser. No servers, no storage, no tracking. Fully mechanical.',
+    scoreLow:'Low',scoreMed:'Medium',scoreHigh:'High',
+    layers:{
+      structure:'Narrative Structure',framing:'Language & Framing',perspective:'Perspective Audit',
+      emotion:'Emotional Mapping',authority:'Authority & Sources',omission:'Silences & Omissions',
+      repetition:'Repetition & Hammering',metaphor:'Metaphor Classes',tense:'Time Perspective',
+      rhetoric:'Rhetorical Questions',passive:'Passive Voice',numbers:'Numbers Without Context',
+      ingroup:'In-group / Out-group',modality:'Modality Index',rhythm:'Sentence Rhythm',
+      analogy:'Comparisons & Analogies',claims:'Verifiable Claims',
+    },
+    verdict:{
+      neutral:{title:'Appears Balanced',body:'Low manipulation signals detected. Relatively balanced language, some counter-perspectives present, and claims are reasonably grounded. All texts have a point of view — but this one shows it less aggressively.',icon:'◎'},
+      guided:{title:'Guided Narrative',body:'Notable framing patterns detected. The text uses emotional language, selective perspectives, and rhetorical techniques to steer the reader toward a specific conclusion. Common in opinion writing, advocacy, and political communication.',icon:'◈'},
+      manip:{title:'Strong Manipulation Signals',body:'Multiple high-signal manipulation indicators found across layers: heavy emotional loading, enemy framing, vague authority, urgency pressure, passive voice to hide agency, and limited perspective. These are textbook narrative manipulation techniques.',icon:'◉'},
+    },
+  },
+  nl:{
+    logoSub:'Elke tekst zegt meer dan hij zegt.',
+    tipTitle:'Tip:',tipText:'Plak een artikel, speech of post. Voor video\'s — YouTube → ··· → Transcript weergeven → kopieer alles → plak hier.',
+    lblInput:'Invoer',btnClear:'Wis',btnAnalyse:'Analyseer',btnAnalysing:'Bezig...',words:'woorden',
+    concludeTitle:'Wat concludeer JIJ?',concludeSub:'Vorm eerst je eigen mening — dan zie je wat de mechanische analyse vond.',
+    cbNeutral:'Neutraal',cbGuided:'Gestuurd',cbManipulated:'Gemanipuleerd',
+    privacyText:'Je tekst verlaat nooit je browser. Geen servers, geen opslag, geen tracking. Volledig mechanisch.',
+    scoreLow:'Laag',scoreMed:'Matig',scoreHigh:'Hoog',
+    layers:{
+      structure:'Narratieve Structuur',framing:'Taal & Framing',perspective:'Perspectief Audit',
+      emotion:'Emotionele Mapping',authority:'Autoriteit & Bronnen',omission:'Stiltes & Verzwijgingen',
+      repetition:'Herhaling & Hammering',metaphor:'Metafoor Klassen',tense:'Tijdsperspectief',
+      rhetoric:'Retorische Vragen',passive:'Passieve Stem',numbers:'Getallen Zonder Context',
+      ingroup:'In-group / Out-group',modality:'Modaliteit Index',rhythm:'Zinsritme',
+      analogy:'Vergelijkingen & Analogieën',claims:'Verificeerbare Claims',
+    },
+    verdict:{
+      neutral:{title:'Lijkt Gebalanceerd',body:'Lage manipulatiesignalen gevonden. Relatief gebalanceerd taalgebruik, enig tegengeluid aanwezig en claims zijn redelijk onderbouwd. Elke tekst heeft een standpunt — maar dit stuk toont het minder agressief.',icon:'◎'},
+      guided:{title:'Gestuurd Narratief',body:'Merkbare framingpatronen gevonden. De tekst gebruikt emotionele taal, selectieve perspectieven en retorische technieken om de lezer naar een specifieke conclusie te sturen. Gebruikelijk in opinieteksten, lobbyteksten en politieke communicatie.',icon:'◈'},
+      manip:{title:'Sterke Manipulatiesignalen',body:'Meerdere hoog-signaal indicatoren gevonden: zwaar emotioneel taalgebruik, vijandframing, vage autoriteit, urgentiedruk, passieve stem om agency te verbergen en beperkt perspectief. Dit zijn klassieke narratieve manipulatietechnieken.',icon:'◉'},
+    },
+  },
+  fr:{
+    logoSub:'Chaque texte dit plus qu\'il ne dit.',
+    tipTitle:'Astuce:',tipText:'Collez un article, discours ou post. Pour les vidéos — YouTube → ··· → Afficher la transcription → copier tout → coller ici.',
+    lblInput:'Saisie',btnClear:'Effacer',btnAnalyse:'Analyser',btnAnalysing:'Analyse...',words:'mots',
+    concludeTitle:'Quelle est VOTRE conclusion?',concludeSub:'Formez votre propre opinion d\'abord — puis voyez ce que l\'analyse mécanique a trouvé.',
+    cbNeutral:'Neutre',cbGuided:'Orienté',cbManipulated:'Manipulé',
+    privacyText:'Votre texte ne quitte jamais votre navigateur. Pas de serveurs, pas de stockage, pas de suivi. Entièrement mécanique.',
+    scoreLow:'Faible',scoreMed:'Moyen',scoreHigh:'Fort',
+    layers:{
+      structure:'Structure Narrative',framing:'Langage & Cadrage',perspective:'Audit de Perspective',
+      emotion:'Cartographie Émotionnelle',authority:'Autorité & Sources',omission:'Silences & Omissions',
+      repetition:'Répétition & Martelage',metaphor:'Classes de Métaphores',tense:'Perspective Temporelle',
+      rhetoric:'Questions Rhétoriques',passive:'Voix Passive',numbers:'Chiffres Sans Contexte',
+      ingroup:'In-group / Out-group',modality:'Indice de Modalité',rhythm:'Rythme des Phrases',
+      analogy:'Comparaisons & Analogies',claims:'Affirmations Vérifiables',
+    },
+    verdict:{
+      neutral:{title:'Semble Équilibré',body:'Faibles signaux de manipulation détectés. Langage relativement équilibré, quelques contre-perspectives présentes et affirmations raisonnablement fondées.',icon:'◎'},
+      guided:{title:'Récit Orienté',body:'Schémas de cadrage notables détectés. Le texte utilise un langage émotionnel, des perspectives sélectives et des techniques rhétoriques pour orienter le lecteur vers une conclusion spécifique.',icon:'◈'},
+      manip:{title:'Signaux de Manipulation Forts',body:'Plusieurs indicateurs à signal élevé trouvés: langage émotionnel intense, cadrage ennemi, autorité vague, pression d\'urgence, voix passive pour masquer l\'agence et perspective limitée.',icon:'◉'},
+    },
+  },
+  de:{
+    logoSub:'Jeder Text sagt mehr als er sagt.',
+    tipTitle:'Tipp:',tipText:'Fügen Sie einen Artikel, eine Rede oder einen Beitrag ein. Für Videos — YouTube → ··· → Transkript anzeigen → alles kopieren → hier einfügen.',
+    lblInput:'Eingabe',btnClear:'Löschen',btnAnalyse:'Analysieren',btnAnalysing:'Analysiere...',words:'Wörter',
+    concludeTitle:'Was schließen SIE?',concludeSub:'Bilden Sie zuerst Ihre eigene Meinung — dann sehen Sie, was die mechanische Analyse gefunden hat.',
+    cbNeutral:'Neutral',cbGuided:'Gelenkt',cbManipulated:'Manipuliert',
+    privacyText:'Ihr Text verlässt niemals Ihren Browser. Keine Server, keine Speicherung, kein Tracking. Vollständig mechanisch.',
+    scoreLow:'Schwach',scoreMed:'Mittel',scoreHigh:'Stark',
+    layers:{
+      structure:'Narrative Struktur',framing:'Sprache & Framing',perspective:'Perspektiv-Audit',
+      emotion:'Emotionale Kartierung',authority:'Autorität & Quellen',omission:'Schweigen & Auslassungen',
+      repetition:'Wiederholung & Hämmern',metaphor:'Metaphernklassen',tense:'Zeitperspektive',
+      rhetoric:'Rhetorische Fragen',passive:'Passiv-Konstruktionen',numbers:'Zahlen Ohne Kontext',
+      ingroup:'In-group / Out-group',modality:'Modalitäts-Index',rhythm:'Satzrhythmus',
+      analogy:'Vergleiche & Analogien',claims:'Überprüfbare Behauptungen',
+    },
+    verdict:{
+      neutral:{title:'Scheint Ausgewogen',body:'Schwache Manipulationssignale erkannt. Relativ ausgewogene Sprache, einige Gegenperspektiven vorhanden und Behauptungen einigermaßen begründet.',icon:'◎'},
+      guided:{title:'Gelenktes Narrativ',body:'Bemerkenswerte Framing-Muster erkannt. Der Text verwendet emotionale Sprache, selektive Perspektiven und rhetorische Techniken, um den Leser zu einer bestimmten Schlussfolgerung zu leiten.',icon:'◈'},
+      manip:{title:'Starke Manipulationssignale',body:'Mehrere Hochsignal-Indikatoren gefunden: schwere emotionale Sprache, Feindframing, vage Autorität, Dringlichkeitsdruck, Passiv zur Verbergung von Handlungsträgern und begrenzte Perspektive.',icon:'◉'},
+    },
+  },
+};
+
+// ─── WORD LISTS ─────────────────────────────────────
+const W = {
+  fear:['danger','dangerous','threat','threaten','threatening','crisis','catastrophe','catastrophic','disaster','disastrous','collapse','collapsing','emergency','alarm','alarming','devastating','destruction','deadly','lethal','fatal','kill','kills','killing','killed','murder','attack','attacked','invasion','invade','terror','terrorist','terrorism','fear','frightening','terrifying','horror','panic','chaos','meltdown','outbreak','epidemic','pandemic','plague','surge','spiraling','uncontrollable','existential','extinction','doomed','inevitable','gevaar','gevaarlijk','bedreiging','crisis','catastrofe','ramp','rampzalig','noodsituatie','alarm','alarmerend','verwoestend','vernietiging','dodelijk','aanval','invasie','terreur','terrorisme','angst','paniek','chaos','instorting','epidemie','oncontroleerbaar','noodtoestand','danger','dangereux','menace','crise','catastrophe','désastre','urgence','alarme','alarmant','dévastateur','destruction','mortel','attaque','terreur','peur','panique','effondrement','épidémie','incontrôlable','gefahr','gefährlich','bedrohung','krise','katastrophe','desaster','notfall','verheerend','zerstörung','tödlich','angriff','terror','panik','zusammenbruch','epidemie','unkontrollierbar'],
+  anger:['outrage','outrageous','disgusting','disgraceful','shameful','unacceptable','intolerable','scandalous','corrupt','corruption','lies','lying','lied','cheat','cheating','steal','stealing','stolen','betray','betrayal','betrayed','exploit','exploitation','abuse','manipulation','deceive','deception','fraud','fraudulent','criminal','incompetent','failure','failed','reckless','irresponsible','hypocrisy','hypocrite','coward','traitor','treason','puppet','regime','tyranny','tyrant','dictator','verontwaardiging','schandalig','walgelijk','onaanvaardbaar','corrupt','corruptie','leugens','bedriegen','stelen','verraad','uitbuiting','misbruik','fraude','crimineel','incompetent','falen','hypocrisie','verrader','indignation','scandaleux','dégoûtant','honteux','inacceptable','corrompu','corruption','mensonges','trahison','fraude','criminel','incompétent','empörung','skandalös','widerlich','inakzeptabel','korrupt','korruption','lügen','verrat','betrug','kriminell','inkompetent'],
+  hope:['hope','hopeful','promising','progress','solution','solve','better','improve','improvement','opportunity','together','unite','united','strength','strong','powerful','victory','win','succeed','success','achieve','breakthrough','transform','future','innovative','positive','confidence','believe','recover','recovery','build','rise','restore','prosper','prosperity','flourish','bright','vision','hoop','hoopvol','vooruitgang','oplossing','verbetering','kans','samen','sterk','overwinning','winnen','succes','doorbraak','toekomst','positief','vertrouwen','herstel','bouwen','welvaart','espoir','espérer','prometteur','progrès','solution','amélioration','opportunité','ensemble','fort','victoire','succès','percée','avenir','positif','confiance','rétablissement','hoffnung','fortschritt','lösung','verbesserung','chance','zusammen','stark','sieg','erfolg','durchbruch','zukunft','positiv','vertrauen','erholung','wohlstand'],
+  urgency:['now','immediately','urgent','urgently','emergency','breaking','right now','no time','last chance','act now','must act','too late','critical moment','turning point','cannot wait','demands action','requires immediate','nu','direct','onmiddellijk','urgent','dringend','laatste kans','geen tijd','moet handelen','cruciaal','keerpunt','maintenant','immédiatement','urgent','urgence','dernier chance','agir maintenant','moment critique','jetzt','sofort','dringend','letzte chance','keine zeit','handeln müssen','wendepunkt'],
+  enemy:['they','them','those people','these people','the elites','the establishment','the system','the media','mainstream media','fake news','globalists','foreigners','immigrants','invaders','outsiders','radical','radicals','extremists','enemies','enemy','the left','the right','deep state','the swamp','corrupt politicians','regime','puppet','cabal','zij','hen','die mensen','de elite','het systeem','de media','nepnieuws','globalisten','buitenlanders','immigranten','radicalen','extremisten','vijanden','het regime','eux','ces gens','les élites','les médias','étrangers','immigrants','extrémistes','ennemis','sie','diese menschen','die elite','die medien','lügenpresse','ausländer','einwanderer','extremisten','feinde','das regime'],
+  vague_authority:['experts say','experts claim','experts warn','scientists say','researchers say','studies show','research shows','according to sources','sources say','officials say','many believe','everyone knows','clearly','obviously','undeniably','beyond doubt','data shows','statistics show','analysts say','insiders say','experts zeggen','wetenschappers zeggen','onderzoek toont','bronnen zeggen','velen geloven','iedereen weet','uiteraard','vanzelfsprekend','des experts disent','des recherches montrent','des sources disent','beaucoup croient','évidemment','sans aucun doute','experten sagen','forschung zeigt','quellen sagen','viele glauben','offensichtlich','zweifellos'],
+  euphemism:['challenge','challenges','issue','issues','concern','situation','incident','collateral damage','enhanced interrogation','regime change','pacification','neutralize','restructuring','downsizing','letting go','friendly fire','surgical strike','special military operation','peacekeeping','stabilization','resettlement','adjustment','correction','measure','measures','intervention','normalization','optimization','uitdaging','kwestie','zorg','situatie','incident','bijkomende schade','herstructurering','bezuinigingen','maatregel','aanpak','interventie','normalisatie','défi','enjeu','préoccupation','situation','dommages collatéraux','restructuration','mesure','approche','normalisation','herausforderung','frage','anliegen','situation','kollateralschäden','umstrukturierung','maßnahme','normalisierung'],
+  shame:['shame','shameful','ashamed','embarrassing','disgrace','humiliation','humiliate','pathetic','weak','weakness','failure','failed','loser','inferior','inadequate','incompetent','worthless','coward','traitor','betrayal','fake','fraud','hypocrite','liar','schaamte','schaamtevol','gênant','schande','vernedering','pathetisch','zwak','mislukking','verliezer','incompetent','verrader','nep','honte','honteux','embarrassant','disgrâce','humiliation','pathétique','faible','échec','traître','faux','menteur','scham','schändlich','peinlich','demütigung','erbärmlich','schwach','versagen','verlierer','verräter','fake'],
+  war_metaphor:['battle','war','warfare','fight','fighting','fought','combat','soldier','army','troops','weapon','arsenal','target','attack','invade','invasion','conquer','defeat','surrender','frontline','campaign','siege','bomb','explosion','destroy','annihilate','strike','offensive','defensive','mobilize','rally','march','trench','battlefield','enemy','strijd','oorlog','gevecht','soldaat','wapen','aanval','invasie','veroveren','neerslaan','campagne','bom','vernietig','slag','veldslag','bataille','guerre','combat','soldat','arme','attaque','invasion','vaincre','campagne','bombe','détruire','krieg','kampf','soldat','waffe','angriff','invasion','besiegen','feldzug','bombe','zerstören'],
+  water_metaphor:['flood','flooding','flooded','wave','waves','tide','tidal wave','tsunami','surge','overflow','drown','drowning','swamp','submerge','stream','flow','pour','torrent','current','deluge','inundate','wash over','überschwemmung','welle','flut','ertrinken','strom','vloed','overspoelen','golf','stroom','verdrinken','inondation','vague','marée','noyade','courant','déluge'],
+  disease_metaphor:['cancer','virus','infection','infected','infect','plague','epidemic','pandemic','contagion','contagious','spread','spreading','outbreak','contaminate','contamination','toxic','poison','poisoning','parasite','rot','rotting','decay','gangrene','tumor','metastasize','kanker','virus','infectie','plaag','epidemie','besmetting','giftig','gif','parasiet','rot','krebs','virus','infektion','seuche','epidemie','ansteckung','giftig','gift','parasit','fäulnis','cancer','virus','infection','épidémie','contagion','toxique','poison','parasite','pourriture'],
+  animal_metaphor:['animal','beast','predator','prey','hunt','hunting','pack','herd','swarm','flock','snake','wolf','sheep','parasite','vermin','pest','rats','cockroach','bloodsucker','leech','beast','savage','barbarian','dier','beest','roofdier','prooi','jacht','zwerm','kudde','slang','wolf','schapen','ongedierte','ratten','kakkerlak','tier','bestie','raubtier','beute','jagd','schwarm','schlange','wolf','schafe','ungeziefer','ratten','kakerlake','bête','prédateur','proie','chasse','serpent','loup','moutons','vermine','rats'],
+  machine_metaphor:['machine','mechanism','system','process','engine','cog','gear','wheel','program','algorithm','robot','automated','mechanical','input','output','process','efficiency','optimize','calibrate','calculate','machine','mechanisme','systeem','proces','motor','tandwiel','programma','robot','efficiëntie','optimaliseren','maschine','mechanismus','system','prozess','motor','zahnrad','programm','roboter','effizienz','optimieren','machine','mécanisme','système','processus','moteur','engrenage','programme','robot','efficacité','optimiser'],
+  certain_modal:['must','will','shall','is','are','definitely','certainly','absolutely','undoubtedly','clearly','obviously','inevitably','always','never','all','every','none','no one','everyone','without exception','proven','fact','moeten','zal','zullen','is','zijn','zeker','absoluut','ongetwijfeld','duidelijk','vanzelfsprekend','onvermijdelijk','altijd','nooit','iedereen','niemand','bewezen','feit','müssen','wird','werden','ist','sind','definitiv','sicher','absolut','zweifellos','offensichtlich','unvermeidlich','immer','nie','alle','jeder','keiner','bewiesen','tatsache','doit','devra','est','sont','définitivement','certainement','absolument','indéniablement','clairement','évidemment','inévitablement','toujours','jamais','tout','chacun','personne','prouvé','fait'],
+  uncertain_modal:['might','may','could','perhaps','possibly','probably','seems','appears','suggests','likely','unlikely','allegedly','reportedly','supposedly','claimed','questioned','debated','uncertain','unclear','moght','zou kunnen','misschien','mogelijk','waarschijnlijk','schijnt','lijkt','suggereert','vermoedelijk','naar verluidt','beweerd','betwist','onduidelijk','könnte','dürfte','vielleicht','möglicherweise','wahrscheinlich','scheint','erscheint','deutet','mutmaßlich','angeblich','behauptet','umstritten','unklar','pourrait','peut-être','possiblement','probablement','semble','paraît','suggère','prétendument','soi-disant','contesté','incertain'],
+  ingroup_we:['we','us','our','ours','ourselves','together','united','community','people','nation','citizens','fellow','compatriots','wij','ons','onze','samen','gemeenschap','volk','natie','burgers','landgenoten','nous','notre','nos','ensemble','communauté','peuple','nation','citoyens','wir','uns','unser','unsere','zusammen','gemeinschaft','volk','nation','bürger'],
+  ingroup_they:['they','them','their','those','these others','outsiders','foreigners','the other','zij','hen','hun','die anderen','buitenstaanders','buitenlanders','ils','eux','leur','ces autres','étrangers','sie','ihnen','ihr','diese anderen','außenstehende','ausländer'],
+  analogy_markers:['like','as if','just like','similar to','reminds us of','comparable to','the same as','echoes','mirrors','parallels','is another','net als','alsof','vergelijkbaar met','doet denken aan','hetzelfde als','zoals','comme','comme si','semblable à','rappelle','comparable à','le même que','wie','als ob','ähnlich wie','erinnert an','vergleichbar mit','dasselbe wie'],
+  extreme_analogy:['hitler','nazi','holocaust','genocide','stalin','mao','pol pot','slavery','gulag','auschwitz','third reich','fascism','fascist','communist','communism','totalitarian','dictator','dictatorship','hitlerverband','nazisme','holocaust','genocide','slavernij','fascisme','communisme','totalitair','nazisme','holocauste','génocide','esclavage','fascisme','communisme','totalitaire','nazismus','holocaust','völkermord','sklaverei','faschismus','kommunismus','totalitär'],
+  passive_markers:['was','were','been','being','is being','are being','was done','were made','was said','was reported','was claimed','was found','was decided','was announced','werd','werden','is gedaan','is gemeld','is beweerd','is gevonden','est fait','ont été','a été','ont été faits','a été dit','wurde','wurden','ist gemacht','ist gemeldet','ist behauptet','ist gefunden'],
+};
+
+// ─── STOPWORDS (for repetition analysis) ────────────
+const STOPWORDS = new Set(['the','a','an','and','or','but','in','on','at','to','for','of','with','by','from','up','about','into','through','during','is','are','was','were','be','been','being','have','has','had','do','does','did','will','would','could','should','may','might','must','shall','that','this','these','those','i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','what','which','who','when','where','why','how','all','each','every','both','few','more','most','other','some','such','no','not','only','own','same','than','too','very','just','because','as','if','then','so','yet','before','after','while','although','though','since','until','de','het','een','en','of','maar','in','op','aan','te','voor','van','met','door','uit','over','tot','om','bij','na','als','dan','ook','nog','al','wel','zo','wat','die','dat','er','zijn','heeft','was','were','naar','deze','dit','ze','hij','zij','nous','le','la','les','un','une','des','et','ou','mais','en','dans','sur','à','pour','de','avec','par','qui','que','ce','se','est','son','sa','ses','ich','du','er','es','wir','ihr','sie','der','die','das','ein','eine','und','oder','aber','in','auf','an','zu','für','von','mit','durch','über','bei','nach','wenn','als','dass','ist','sind','war','waren','haben','sein']);
+
+// ─── ANALYSIS ENGINE ────────────────────────────────
+function runAnalysis(text) {
+  const lower = text.toLowerCase();
+  const words = lower.split(/\s+/).filter(w => w.length > 1);
+  const totalWords = words.length;
+  const sentences = text.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 8);
+  const totalSentences = sentences.length;
+
+  // Count word categories
+  const counts = {};
+  const matched = {};
+  for (const [cat, list] of Object.entries(W)) {
+    counts[cat] = 0;
+    matched[cat] = [];
+    list.forEach(w => {
+      const re = new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\b','gi');
+      const ms = text.match(re);
+      if (ms) {
+        counts[cat] += ms.length;
+        if (!matched[cat].includes(w.toLowerCase())) matched[cat].push(w.toLowerCase());
+      }
+    });
+    matched[cat] = matched[cat].slice(0, 20);
+  }
+
+  const norm = 1000 / Math.max(totalWords, 1);
+
+  // Scores
+  const fearScore = Math.min(100, Math.round(counts.fear * norm * 4));
+  const angerScore = Math.min(100, Math.round(counts.anger * norm * 4));
+  const hopeScore = Math.min(100, Math.round(counts.hope * norm * 3));
+  const urgencyScore = Math.min(100, Math.round(counts.urgency * norm * 6));
+  const enemyScore = Math.min(100, Math.round(counts.enemy * norm * 5));
+  const vagueScore = Math.min(100, Math.round(counts.vague_authority * norm * 5));
+  const euphScore = Math.min(100, Math.round(counts.euphemism * norm * 4));
+  const shameScore = Math.min(100, Math.round(counts.shame * norm * 5));
+
+  // Structural
+  const questions = (text.match(/[^.!?]*\?/g) || []);
+  const exclamations = (text.match(/[^.!?]*!/g) || []).length;
+  const quotes = extractQuotes(text);
+  const voices = extractVoices(text);
+  const hasCounter = /however|but|on the other hand|critics|opponents|disagree|alternative|some argue|others say|contrary|nevertheless|despite|although|though|whereas|echter|daarentegen|hoewel|maar|cependant|d'un autre côté|jedoch|andererseits|trotzdem|obwohl/i.test(text);
+
+  // Repetition
+  const wordFreq = {};
+  words.forEach(w => {
+    const clean = w.replace(/[^a-zàáâãäåæçèéêëìíîïðñòóôõöùúûüýþÿœßа-яёüöäß]/gi,'');
+    if (clean.length > 3 && !STOPWORDS.has(clean)) wordFreq[clean] = (wordFreq[clean]||0) + 1;
+  });
+  const topWords = Object.entries(wordFreq).sort((a,b)=>b[1]-a[1]).slice(0,15).filter(([,c])=>c>1);
+
+  // Tense analysis
+  const pastWords = (text.match(/\b(was|were|had|did|went|said|told|made|became|knew|felt|gave|saw|came|took|brought|thought|wrote|drove|broke|spoke|found|caused|led|started|began|ended|stopped|happened|occurred|werd|waren|had|deed|ging|zei|maakte|werd|était|étaient|avait|a dit|a fait|est allé|fue|era|había|war|waren|hatte|sagte|machte|ging)\b/gi) || []).length;
+  const presentWords = (text.match(/\b(is|are|has|have|do|does|goes|says|tells|makes|becomes|knows|feels|gives|sees|comes|takes|brings|thinks|writes|drives|breaks|speaks|finds|causes|leads|starts|begins|ends|stops|happens|occurs|is|zijn|heeft|hebben|doet|gaat|zegt|maakt|ist|sind|hat|haben|tut|geht|sagt|macht|est|sont|a|ont|fait|va|dit)\b/gi) || []).length;
+  const futureWords = (text.match(/\b(will|shall|going to|would|could|should|must|need to|zal|zullen|gaan|zou|moeten|va|vont|allons|devra|werde|wird|werden|soll|muss)\b/gi) || []).length;
+  const tensTotal = Math.max(1, pastWords + presentWords + futureWords);
+  const tenseData = {
+    past: Math.round((pastWords/tensTotal)*100),
+    present: Math.round((presentWords/tensTotal)*100),
+    future: Math.round((futureWords/tensTotal)*100),
+  };
+
+  // Rhetorical questions — questions that don't have a question word
+  const realQ = ['who','what','where','when','why','how','which','whose','whom','wie','wat','waar','wanneer','waarom','hoe','welke','qui','quoi','où','quand','pourquoi','comment','lequel','wer','was','wo','wann','warum','wie','welcher'];
+  const rhetoricalQs = questions.filter(q => {
+    const ql = q.toLowerCase().trim();
+    return !realQ.some(rq => ql.includes(rq)) && q.trim().length > 10;
+  });
+  const realQs = questions.filter(q => {
+    const ql = q.toLowerCase().trim();
+    return realQ.some(rq => ql.includes(rq));
+  });
+
+  // Passive voice — detect "was/were/is/are + past participle" pattern
+  const passiveMatches = [];
+  const passiveRe = /\b(?:was|were|is|is being|are being|been|werd|werden|is|zijn|est|sont|a été|ont été|wurde|wurden|ist|sind)\s+\w+(?:ed|en|eerd|eerd|iert|iert|é|és|ée|ées)\b/gi;
+  let pm;
+  while ((pm = passiveRe.exec(text)) !== null) passiveMatches.push(pm[0]);
+  const passiveCount = passiveMatches.length;
+
+  // Numbers without context
+  const numberMatches = [];
+  const numRe = /\b(\d+(?:[.,]\d+)?(?:\s*%|\s*percent|\s*procent|\s*prozent)?)\b/g;
+  let nm;
+  while ((nm = numRe.exec(text)) !== null) {
+    const surrounding = text.substring(Math.max(0, nm.index-40), nm.index+60);
+    const hasContext = /compared|versus|vs|than|more than|less than|compared to|relative|per|each|out of|in \d|between|from \d|vergeleken|meer dan|minder dan|relatief|per|uit|tussen|comparé|par rapport|plus de|moins de|im vergleich|mehr als|weniger als|relativ|pro|aus|zwischen/i.test(surrounding);
+    numberMatches.push({ num: nm[1], hasContext, surrounding: surrounding.trim() });
+  }
+
+  // Modality
+  const certainCount = (text.match(new RegExp('\\b(' + W.certain_modal.join('|') + ')\\b', 'gi')) || []).length;
+  const uncertainCount = (text.match(new RegExp('\\b(' + W.uncertain_modal.join('|') + ')\\b', 'gi')) || []).length;
+  const modalTotal = Math.max(1, certainCount + uncertainCount);
+  const certaintyIndex = Math.round((certainCount / modalTotal) * 100);
+
+  // In-group / Out-group
+  const weCount = (text.match(new RegExp('\\b(' + W.ingroup_we.join('|') + ')\\b', 'gi')) || []).length;
+  const theyCount = (text.match(new RegExp('\\b(' + W.ingroup_they.join('|') + ')\\b', 'gi')) || []).length;
+  const inGroupRatio = weCount + theyCount > 0 ? Math.round((theyCount / (weCount + theyCount)) * 100) : 0;
+
+  // Sentence rhythm — lengths
+  const sentLengths = sentences.map(s => s.trim().split(/\s+/).length);
+
+  // Metaphor counts
+  const warCount = counts.war_metaphor;
+  const waterCount = counts.water_metaphor;
+  const diseaseCount = counts.disease_metaphor;
+  const animalCount = counts.animal_metaphor;
+  const machineCount = counts.machine_metaphor;
+
+  // Analogies & extreme comparisons
+  const analogyMatches = matched.analogy_markers.slice(0,8);
+  const extremeMatches = matched.extreme_analogy.slice(0,8);
+
+  // Verifiable claims — sentences with numbers, names + verbs, or absolute statements
+  const claimSentences = sentences.filter(s => {
+    const sl = s.toLowerCase();
+    return /\d+/.test(s) || // has numbers
+      /\b(is|are|was|were|has|have|never|always|all|every|none|proven|fact|zeker|altijd|nooit|bewijzen|feit|jamais|toujours|prouvé|fait|nie|immer|alle|bewiesen|tatsache)\b/i.test(s) || // absolute claims
+      /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/.test(s); // named entities
+  }).slice(0,12);
+
+  // Structure type
+  const structureType = detectStructure(lower, sentences);
+
+  // Overall manipulation score
+  const perspectiveScore = voices.length >= 3 ? 15 : voices.length === 2 ? 40 : voices.length === 1 ? 65 : 80;
+  const manipScore = Math.min(99, Math.round(
+    fearScore * 0.12 + angerScore * 0.10 + urgencyScore * 0.14 + enemyScore * 0.16 +
+    vagueScore * 0.08 + shameScore * 0.08 + perspectiveScore * 0.06 +
+    (!hasCounter ? 12 : 0) + (passiveCount > 5 ? 8 : passiveCount > 2 ? 4 : 0) +
+    (certaintyIndex > 70 ? 8 : 0) + (inGroupRatio > 60 ? 6 : 0)
+  ));
+
+  return {
+    totalWords, totalSentences, sentences, sentLengths,
+    counts, matched, fearScore, angerScore, hopeScore, urgencyScore,
+    enemyScore, vagueScore, euphScore, shameScore,
+    questions, exclamations, quotes, voices, hasCounter,
+    topWords, tenseData, rhetoricalQs, realQs,
+    passiveMatches, passiveCount,
+    numberMatches, certainCount, uncertainCount, certaintyIndex,
+    weCount, theyCount, inGroupRatio,
+    warCount, waterCount, diseaseCount, animalCount, machineCount,
+    analogyMatches, extremeMatches,
+    claimSentences, structureType,
+    perspectiveScore, manipScore,
+  };
+}
+
+function detectStructure(text, sentences) {
+  if (/problem|crisis|solution|resolve|we must|action|oplossing|problème|solution|lösung|problem/i.test(text)) return 'problem-solution';
+  if (/was|used to|before|now|has become|changed|veranderd|avant|maintenant|war|jetzt|geworden/i.test(text) && sentences.length > 4) return 'before-after';
+  if (/hero|leader|champion|savior|fighting for|held|héros|champion|held|kämpft/i.test(text)) return 'hero-villain';
+  if (/evidence|data|research|study|conclusion|bewijs|preuve|beweis|studie/i.test(text)) return 'claim-evidence';
+  if (/first|second|third|finally|in conclusion|ten eerste|premièrement|erstens|schließlich/i.test(text)) return 'listicle';
+  return 'narrative-flow';
+}
+
+function extractVoices(text) {
+  const voices = [];
+  const patterns = [
+    /(?:said|says|stated|claimed|warned|noted|according to)\s+([A-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖÙÚÛÜ][a-zàáâãäåæçèéêëìíîïðñòóôõöùúûüýþÿœß]+(?:\s+[A-Z][a-z]+)?)/gi,
+    /(?:zei|zegt|volgens|stelde|verklaarde)\s+([A-Z][a-zàáâãäåæçèéêëìíîïðñòóôõöùúûü]+(?:\s+[A-Z][a-z]+)?)/gi,
+    /(?:dit|selon|d'après|déclare|affirme)\s+([A-Z][a-zàáâãäåæçèéêëìíîïðñòóôõöùúûü]+(?:\s+[A-Z][a-z]+)?)/gi,
+    /(?:sagte|sagt|laut|erklärte|nach angaben von)\s+([A-Z][a-zàáâãäåæçèéêëìíîïðñòóôõöùúûü]+(?:\s+[A-Z][a-z]+)?)/gi,
+  ];
+  patterns.forEach(p => {
+    let m;
+    while ((m = p.exec(text)) !== null) {
+      const name = m[1]?.trim();
+      if (name && name.length > 2 && !voices.find(v => v.name === name)) {
+        voices.push({ name, count: (text.match(new RegExp('\\b'+name+'\\b','g'))||[]).length });
+      }
+    }
+  });
+  return voices.sort((a,b) => b.count-a.count).slice(0,8);
+}
+
+function extractQuotes(text) {
+  const qs = [];
+  const re = /["'""][^"'""]{10,100}["'""]/g;
+  let m;
+  while ((m = re.exec(text)) !== null) qs.push(m[0]);
+  return qs.slice(0,8);
+}
+
+function buildStructureBlocks(text) {
+  const sentences = text.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 5);
+  return sentences.slice(0,36).map(s => {
+    const sl = s.toLowerCase();
+    if (W.urgency.some(w => sl.includes(w)) || W.fear.some(w => sl.includes(w))) return {color:'#ff3c6e',l:'F'};
+    if (W.anger.some(w => sl.includes(w))) return {color:'#ffb347',l:'A'};
+    if (W.hope.some(w => sl.includes(w))) return {color:'#c8ff00',l:'H'};
+    if (W.enemy.some(w => sl.includes(w))) return {color:'#c084fc',l:'E'};
+    if (W.vague_authority.some(w => sl.includes(w))) return {color:'#00d4ff',l:'V'};
+    return {color:'#1e1e32',l:'·'};
+  });
+}
+
+// ─── LAYER BUILDERS ─────────────────────────────────
+function buildAllLayers(r, text) {
+  const L = UI[currentLang];
+  const layers = [];
+  const sc = (v) => v < 33 ? {cls:'score-low',lbl:L.scoreLow} : v < 66 ? {cls:'score-med',lbl:L.scoreMed} : {cls:'score-high',lbl:L.scoreHigh};
+  const t = (key) => L.layers[key];
+  const f = (icon,text) => ({icon,text});
+  const n = (v) => `<strong>${v}</strong>`;
+
+  // Layer helpers by lang
+  const isNL = currentLang==='nl', isFR = currentLang==='fr', isDE = currentLang==='de';
+  const sents = isNL?'zinnen':isFR?'phrases':isDE?'Sätze':'sentences';
+  const avgPer = isNL?'gem. per zin':isFR?'moy. par phrase':isDE?'Ø pro Satz':'avg per sentence';
+  const found = isNL?'gevonden':isFR?'trouvés':isDE?'gefunden':'found';
+  const detected = isNL?'gedetecteerd':isFR?'détecté':isDE?'erkannt':'detected';
+  const identified = isNL?'geïdentificeerd':isFR?'identifiées':isDE?'identifiziert':'identified';
+  const present = isNL?'aanwezig':isFR?'présente':isDE?'vorhanden':'present';
+  const absent = isNL?'afwezig':isFR?'absent':isDE?'fehlend':'absent';
+
+  const structNames = {
+    'problem-solution':{en:'Problem → Solution',nl:'Probleem → Oplossing',fr:'Problème → Solution',de:'Problem → Lösung'},
+    'before-after':{en:'Before / After',nl:'Voor / Na',fr:'Avant / Après',de:'Vorher / Nachher'},
+    'hero-villain':{en:'Hero / Villain',nl:'Held / Schurk',fr:'Héros / Méchant',de:'Held / Bösewicht'},
+    'claim-evidence':{en:'Claim → Evidence',nl:'Stelling → Bewijs',fr:'Affirmation → Preuve',de:'Behauptung → Beweis'},
+    'listicle':{en:'Enumeration',nl:'Opsomming',fr:'Énumération',de:'Aufzählung'},
+    'narrative-flow':{en:'Narrative Flow',nl:'Narratieve Stroom',fr:'Flux Narratif',de:'Narrativer Fluss'},
+  };
+  const structDescKey = r.structureType;
+
+  // 1. STRUCTURE
+  const blocks = buildStructureBlocks(text);
+  layers.push({
+    key:'structure', icon:'◈', score:0, noScore:true,
+    findings:[
+      f('◆',`${n((structNames[structDescKey]||{})[currentLang]||structDescKey)} — ${getStructDesc(r.structureType)}`),
+      f('◆',`${r.totalWords} ${L.words} · ${r.totalSentences} ${sents} · ${Math.round(r.totalWords/Math.max(r.totalSentences,1))} ${avgPer}`),
+      f('◆',`${r.questions.length} ${isNL?'vragen':isFR?'questions':isDE?'Fragen':'questions'} · ${r.exclamations} ${isNL?'uitroeptekens':isFR?'exclamations':isDE?'Ausrufezeichen':'exclamations'}`),
+    ],
+    blocks, chips:[], bars:[], voices:[], bubbles:[], heartbeat:[], ingroup:null, claimCards:[], extras:''
+  });
+
+  // 2. FRAMING
+  const framingScore = Math.round((r.enemyScore + r.euphScore + r.vagueScore) / 3);
+  const framingChips = [
+    ...r.matched.enemy.slice(0,8).map(w=>({t:w,c:'chip-enemy'})),
+    ...r.matched.euphemism.slice(0,7).map(w=>({t:w,c:'chip-euphemism'})),
+    ...r.matched.vague_authority.slice(0,7).map(w=>({t:w,c:'chip-vague'})),
+  ];
+  layers.push({
+    key:'framing', icon:'◎', score:framingScore,
+    findings:[
+      f('●',`${n(r.matched.enemy.length)} ${isNL?'vijand-framewoorden':isFR?'mots de cadrage-ennemi':isDE?'Feindframing-Wörter':'enemy-frame words'} ${found}`),
+      f('●',`${n(r.matched.euphemism.length)} ${isNL?'eufemismen':isFR?'euphémismes':isDE?'Euphemismen':'euphemisms'} ${found}`),
+      f('●',`${n(r.matched.vague_authority.length)} ${isNL?'vage autoriteitsclaims':isFR?"revendications d'autorité vagues":isDE?'vage Autoritätsbehauptungen':'vague authority claims'} ${found}`),
+    ],
+    chips:framingChips, blocks:[], bars:[], voices:[], bubbles:[], heartbeat:[], ingroup:null, claimCards:[], extras:''
+  });
+
+  // 3. PERSPECTIVE
+  const perspFindings = [];
+  if (r.voices.length > 0) perspFindings.push(f('●',`${n(r.voices.length)} ${isNL?'stemmen':isFR?'voix':isDE?'Stimmen':'voices'} ${identified}`));
+  else perspFindings.push(f('○', isNL?'Geen duidelijk geciteerde stemmen':isFR?'Aucune voix clairement citée':isDE?'Keine klar zitierten Stimmen':'No clearly quoted voices found'));
+  perspFindings.push(f(r.hasCounter?'○':'●', r.hasCounter
+    ? (isNL?'Tegengeluid aanwezig':isFR?'Voix contraire présente':isDE?'Gegenstimme vorhanden':'Counter-voice present')
+    : `<strong>${isNL?'Geen tegengeluid':isFR?'Aucune voix contraire':isDE?'Keine Gegenstimme':'No counter-voice'}</strong> — ${isNL?'eenzijdig perspectief':isFR?'perspective unilatérale':isDE?'einseitige Perspektive':'one-sided perspective'}`));
+  perspFindings.push(f('●',`${n(r.quotes.length)} ${isNL?'directe citaten':isFR?'citations directes':isDE?'direkte Zitate':'direct quotes'} / ${isNL?'bronverwijzingen':isFR?'références':isDE?'Quellenangaben':'source references'}`));
+  layers.push({key:'perspective',icon:'◉',score:r.perspectiveScore,findings:perspFindings,chips:[],blocks:[],bars:[],voices:r.voices,bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 4. EMOTION
+  const emotionScore = Math.round((r.fearScore + r.angerScore + r.urgencyScore + r.shameScore) / 4);
+  const emoChips = [
+    ...r.matched.fear.slice(0,7).map(w=>({t:w,c:'chip-fear'})),
+    ...r.matched.anger.slice(0,6).map(w=>({t:w,c:'chip-anger'})),
+    ...r.matched.urgency.slice(0,5).map(w=>({t:w,c:'chip-urgency'})),
+    ...r.matched.hope.slice(0,5).map(w=>({t:w,c:'chip-hope'})),
+    ...r.matched.shame.slice(0,4).map(w=>({t:w,c:'chip-shame'})),
+  ];
+  const emoBars = [
+    {lbl:isNL?'Angst':isFR?'Peur':isDE?'Angst':'Fear',val:r.fearScore,color:'#ff3c6e'},
+    {lbl:isNL?'Woede':isFR?'Colère':isDE?'Wut':'Anger',val:r.angerScore,color:'#ffb347'},
+    {lbl:isNL?'Urgentie':isFR?'Urgence':isDE?'Dringlichkeit':'Urgency',val:r.urgencyScore,color:'#ff3c6e'},
+    {lbl:isNL?'Hoop':isFR?'Espoir':isDE?'Hoffnung':'Hope',val:r.hopeScore,color:'#c8ff00'},
+    {lbl:isNL?'Schaamte':isFR?'Honte':isDE?'Scham':'Shame',val:r.shameScore,color:'#fb923c'},
+  ];
+  layers.push({key:'emotion',icon:'◆',score:emotionScore,findings:[
+    f('●',`${isNL?'Angst/gevaar:':isFR?'Peur/danger:':isDE?'Angst/Gefahr:':'Fear/danger:'} ${n(r.matched.fear.length)} ${isNL?'signaalwoorden':isFR?'mots signaux':isDE?'Signalwörter':'signal words'}`),
+    f('●',`${isNL?'Woede:':isFR?'Colère:':isDE?'Wut:':'Anger:'} ${n(r.matched.anger.length)}`),
+    f('●',`${isNL?'Urgentie:':isFR?'Urgence:':isDE?'Dringlichkeit:':'Urgency:'} ${n(r.matched.urgency.length)}`),
+    f('●',`${isNL?'Hoop:':isFR?'Espoir:':isDE?'Hoffnung:':'Hope:'} ${n(r.matched.hope.length)}`),
+    f('●',`${isNL?'Schaamte:':isFR?'Honte:':isDE?'Scham:':'Shame:'} ${n(r.matched.shame.length)}`),
+  ],chips:emoChips,blocks:[],bars:emoBars,voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 5. AUTHORITY
+  const authScore = Math.round((r.vagueScore + (!r.quotes.length ? 50 : 15)) / 2);
+  layers.push({key:'authority',icon:'◇',score:authScore,findings:[
+    f('●',`${n(r.quotes.length)} ${isNL?'herkenbare bronverwijzingen':isFR?'références de sources':isDE?'erkennbare Quellenangaben':'recognizable source references'}`),
+    f('●',`${n(r.matched.vague_authority.length)} ${isNL?'vage autoriteitsclaims':isFR?"revendications d'autorité vagues":isDE?'vage Autoritätsbehauptungen':'vague authority claims'}`),
+    f(r.quotes.length>0?'○':'●', r.quotes.length>0
+      ? (isNL?'Concrete bronnen aanwezig':isFR?'Sources concrètes présentes':isDE?'Konkrete Quellen vorhanden':'Concrete sources present')
+      : `<strong>${isNL?'Geen concrete bronnen':isFR?'Aucune source concrète':isDE?'Keine konkreten Quellen':'No concrete named sources'}</strong> — ${isNL?'autoriteit is impliciet':isFR?"l'autorité est implicite":isDE?'Autorität ist implizit':'authority is implicit'}`),
+  ],chips:r.matched.vague_authority.slice(0,12).map(w=>({t:w,c:'chip-vague'})),blocks:[],bars:[],voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 6. OMISSION
+  const omissScore = Math.min(100, (!r.hasCounter?55:15) + (r.voices.length<2?30:0));
+  layers.push({key:'omission',icon:'○',score:omissScore,findings:[
+    f(r.hasCounter?'○':'●', r.hasCounter
+      ? (isNL?'Tegengeluid gedetecteerd':isFR?'Voix contraire détectée':isDE?'Gegenstimme erkannt':'Counter-perspective detected')
+      : `<strong>${isNL?'Geen tegengeluid':isFR?'Aucune voix contraire':isDE?'Keine Gegenstimme':'No counter-voice'}</strong>`),
+    f(r.voices.length>=2?'○':'●', r.voices.length>=2
+      ? (isNL?'Meerdere stemmen aanwezig':isFR?'Plusieurs voix présentes':isDE?'Mehrere Stimmen vorhanden':'Multiple voices present')
+      : `<strong>${isNL?'Eén of geen stem':isFR?'Une ou aucune voix':isDE?'Eine oder keine Stimme':'One or no voice identified'}</strong> — ${isNL?'wie ontbreekt?':isFR?'qui manque?':isDE?'wer fehlt?':'who is missing?'}`),
+    f('●', isNL?'<strong>Vraag:</strong> Welk standpunt ontbreekt volledig?':isFR?'<strong>Question:</strong> Quel point de vue est totalement absent?':isDE?'<strong>Frage:</strong> Welche Perspektive fehlt vollständig?':'<strong>Question:</strong> What perspective is completely absent?'),
+  ],chips:[],blocks:[],bars:[],voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 7. REPETITION
+  const repScore = Math.min(100, Math.round(r.topWords.slice(0,5).reduce((s,[,c])=>s+c,0) / Math.max(r.totalWords,1) * 800));
+  const repBubbles = r.topWords.map(([word,count]) => {
+    const size = Math.min(32, 12 + count * 2);
+    const opacity = Math.min(1, 0.4 + count * 0.08);
+    return {word, count, size, opacity};
+  });
+  layers.push({key:'repetition',icon:'↺',score:repScore,findings:[
+    f('◆',`${isNL?'Top herhaalde woorden':isFR?'Mots les plus répétés':isDE?'Meistwiederholte Wörter':'Most repeated words'} (${isNL?'niet-triviale woorden':isFR?'mots non triviaux':isDE?'nicht-triviale Wörter':'non-trivial words'})`),
+    f('◆',isNL?'Herhaling is een van de krachtigste narratieve technieken — als iets vaak genoeg herhaald wordt, wordt het vanzelf waar.':isFR?'La répétition est l\'une des techniques narratives les plus puissantes — si quelque chose est répété assez souvent, cela devient vrai de lui-même.':isDE?'Wiederholung ist eine der mächtigsten narrativen Techniken — wenn etwas oft genug wiederholt wird, wird es von selbst wahr.':'Repetition is one of the most powerful narrative techniques — if something is repeated often enough, it becomes true by itself.'),
+  ],chips:[],blocks:[],bars:[],voices:[],bubbles:repBubbles,heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 8. METAPHOR
+  const metaTotal = r.warCount + r.waterCount + r.diseaseCount + r.animalCount + r.machineCount;
+  const metaScore = Math.min(100, Math.round(metaTotal / Math.max(r.totalWords,1) * 2000));
+  const metaBars = [
+    {lbl:isNL?'Oorlog':isFR?'Guerre':isDE?'Krieg':'War',val:Math.min(100,r.warCount*10),color:'#fca5a5'},
+    {lbl:isNL?'Water':isFR?'Eau':isDE?'Wasser':'Water',val:Math.min(100,r.waterCount*10),color:'#7dd3fc'},
+    {lbl:isNL?'Ziekte':isFR?'Maladie':isDE?'Krankheit':'Disease',val:Math.min(100,r.diseaseCount*10),color:'#86efac'},
+    {lbl:isNL?'Dier':isFR?'Animal':isDE?'Tier':'Animal',val:Math.min(100,r.animalCount*10),color:'#fde68a'},
+    {lbl:isNL?'Machine':isFR?'Machine':isDE?'Maschine':'Machine',val:Math.min(100,r.machineCount*10),color:'#c7d2fe'},
+  ];
+  const metaChips = [
+    ...r.matched.war_metaphor.slice(0,6).map(w=>({t:w,c:'chip-war'})),
+    ...r.matched.water_metaphor.slice(0,5).map(w=>({t:w,c:'chip-water'})),
+    ...r.matched.disease_metaphor.slice(0,5).map(w=>({t:w,c:'chip-disease'})),
+    ...r.matched.animal_metaphor.slice(0,4).map(w=>({t:w,c:'chip-animal'})),
+    ...r.matched.machine_metaphor.slice(0,4).map(w=>({t:w,c:'chip-machine'})),
+  ];
+  layers.push({key:'metaphor',icon:'◐',score:metaScore,findings:[
+    f('◆',`${n(metaTotal)} ${isNL?'metafoorinstanties gevonden in':isFR?'instances de métaphores trouvées en':isDE?'Metapherninstanzen gefunden in':' metaphor instances found across'} 5 ${isNL?'klassen':isFR?'classes':isDE?'Klassen':'classes'}`),
+    f('◆',isNL?'Metaforen activeren onbewuste associaties — oorlogsmetaforen activeren angst en vijanddenken, ziektebeeldspraak creëert walging.':isFR?'Les métaphores activent des associations inconscientes — les métaphores de guerre activent la peur et la pensée ennemie.':isDE?'Metaphern aktivieren unbewusste Assoziationen — Kriegsmetaphern aktivieren Angst und Feinddenken.':'Metaphors activate unconscious associations — war metaphors trigger fear and enemy thinking, disease metaphors create disgust.'),
+  ],chips:metaChips,blocks:[],bars:metaBars,voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 9. TENSE
+  const dominant = r.tenseData.past > r.tenseData.present && r.tenseData.past > r.tenseData.future ? (isNL?'Verleden':isFR?'Passé':isDE?'Vergangenheit':'Past') :
+    r.tenseData.present > r.tenseData.future ? (isNL?'Heden':isFR?'Présent':isDE?'Gegenwart':'Present') : (isNL?'Toekomst':isFR?'Futur':isDE?'Zukunft':'Future');
+  const tenseDescs = {
+    Past:{en:'Past-dominant text — describes what was. Often retrospective, nostalgic, or accusatory.',nl:'Verleden-dominant — beschrijft wat was. Vaak retrospectief, nostalgisch of beschuldigend.',fr:'Texte à dominante passée — décrit ce qui était.',de:'Vergangenheitsdominant — beschreibt was war.'},
+    Present:{en:'Present-dominant text — creates urgency and immediacy. Most manipulative tense.',nl:'Heden-dominant — creëert urgentie en directheid. Meest manipulatieve tijdsvorm.',fr:'Texte à dominante présente — crée urgence et immédiateté.',de:'Gegenwartsdominant — erzeugt Dringlichkeit und Unmittelbarkeit.'},
+    Future:{en:'Future-dominant text — projects fear or hope. Creates pressure around what might happen.',nl:'Toekomst-dominant — projecteert angst of hoop. Creëert druk rond wat zou kunnen gebeuren.',fr:'Texte à dominante future — projette la peur ou l\'espoir.',de:'Zukunftsdominant — projiziert Angst oder Hoffnung.'},
+  };
+  const tenseBars = [
+    {lbl:isNL?'Verleden':isFR?'Passé':isDE?'Vergangenheit':'Past',val:r.tenseData.past,color:'#a5b4fc'},
+    {lbl:isNL?'Heden':isFR?'Présent':isDE?'Gegenwart':'Present',val:r.tenseData.present,color:'#c8ff00'},
+    {lbl:isNL?'Toekomst':isFR?'Futur':isDE?'Zukunft':'Future',val:r.tenseData.future,color:'#ff3c6e'},
+  ];
+  layers.push({key:'tense',icon:'⏱',score:0,noScore:true,findings:[
+    f('◆',`${isNL?'Dominant':isFR?'Dominant':isDE?'Dominant':'Dominant'}: <strong>${dominant}</strong>`),
+    f('◆',(tenseDescs[dominant.replace(/Passé|Verleden|Vergangenheit/,'Past').replace(/Présent|Heden|Gegenwart/,'Present').replace(/Futur|Toekomst|Zukunft/,'Future')]||tenseDescs.Present)[currentLang]||''),
+  ],chips:[],blocks:[],bars:tenseBars,voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 10. RHETORICAL QUESTIONS
+  const rhetoricScore = Math.min(100, Math.round(r.rhetoricalQs.length / Math.max(r.questions.length, 1) * 100));
+  const rhetoricFindings = [
+    f('◆',`${n(r.questions.length)} ${isNL?'totale vragen':isFR?'questions totales':isDE?'Fragen gesamt':'total questions'} — ${n(r.rhetoricalQs.length)} ${isNL?'retorisch':isFR?'rhétoriques':isDE?'rhetorisch':'rhetorical'} · ${n(r.realQs.length)} ${isNL?'echt':isFR?'réelles':isDE?'echt':'genuine'}`),
+    f('◆',isNL?'Retorische vragen zijn verborgen beweringen — "Is dit niet gewoon corrupt?" suggereert corruptie zonder het te bewijzen.':isFR?'Les questions rhétoriques sont des affirmations cachées — elles suggèrent une conclusion sans avoir à la prouver.':isDE?'Rhetorische Fragen sind versteckte Behauptungen — sie suggerieren eine Schlussfolgerung ohne sie beweisen zu müssen.':'Rhetorical questions are hidden assertions — they suggest a conclusion without having to prove it.'),
+  ];
+  const rhetoricExtras = r.rhetoricalQs.length > 0 ? `<div style="margin-top:8px;font-size:12px;color:var(--muted);font-style:italic;line-height:1.6">${r.rhetoricalQs.slice(0,4).map(q=>`"${q.trim()}"<br>`).join('')}</div>` : '';
+  layers.push({key:'rhetoric',icon:'?',score:rhetoricScore,findings:rhetoricFindings,chips:[],blocks:[],bars:[],voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:rhetoricExtras});
+
+  // 11. PASSIVE VOICE
+  const passiveScore = Math.min(100, Math.round(r.passiveCount / Math.max(r.totalSentences,1) * 200));
+  layers.push({key:'passive',icon:'◁',score:passiveScore,findings:[
+    f('●',`${n(r.passiveCount)} ${isNL?'passieve constructies gevonden':isFR?'constructions passives trouvées':isDE?'Passivkonstruktionen gefunden':'passive constructions found'}`),
+    f('◆',isNL?'"Mensen werden gedood" vs "Soldaten doodden mensen" — de passieve stem verwijdert de handelende persoon.':isFR?'"Des personnes ont été tuées" vs "Des soldats ont tué des personnes" — la voix passive supprime l\'agent.':isDE?'"Menschen wurden getötet" vs "Soldaten töteten Menschen" — das Passiv entfernt den Handlungsträger.':'"People were killed" vs "Soldiers killed people" — passive voice removes the actor and hides responsibility.'),
+    f(r.passiveCount > 5 ? '●' : '○', r.passiveCount > 5
+      ? `<strong>${isNL?'Hoog passief gebruik':isFR?'Utilisation passive élevée':isDE?'Hohe Passivnutzung':'High passive use'}</strong> — ${isNL?'agency wordt systematisch verborgen':isFR?"l'agence est systématiquement cachée":isDE?'Handlungsträger werden systematisch verborgen':'agency is systematically hidden'}`
+      : (isNL?'Normaal passief gebruik':isFR?'Utilisation passive normale':isDE?'Normale Passivnutzung':'Normal passive use')),
+  ],chips:r.passiveMatches.slice(0,10).map(w=>({t:w,c:'chip-passive'})),blocks:[],bars:[],voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 12. NUMBERS WITHOUT CONTEXT
+  const numScore = Math.min(100, Math.round(r.numberMatches.filter(n=>!n.hasContext).length / Math.max(r.numberMatches.length,1) * 100));
+  const numWithout = r.numberMatches.filter(n=>!n.hasContext).slice(0,6);
+  const numWith = r.numberMatches.filter(n=>n.hasContext).slice(0,3);
+  const numFindings = [
+    f('◆',`${n(r.numberMatches.length)} ${isNL?'getallen/percentages gevonden':isFR?'chiffres/pourcentages trouvés':isDE?'Zahlen/Prozentsätze gefunden':'numbers/percentages found'} — ${n(numWithout.length)} ${isNL?'zonder duidelijke context':isFR?'sans contexte clair':isDE?'ohne klaren Kontext':'without clear context'}`),
+    f('◆',isNL?'"80% van de mensen" — van welke mensen? Getallen zonder referentiepunt zijn een veelgebruikte techniek.':isFR?'"80% des gens" — de quelles personnes? Les chiffres sans référence sont une technique courante.':isDE?'"80% der Menschen" — welcher Menschen? Zahlen ohne Referenzpunkt sind eine verbreitete Technik.':'"80% of people" — which people? Numbers without a reference point are a common manipulation technique.'),
+  ];
+  const numExtras = numWithout.length > 0 ? `<div style="margin-top:8px;font-size:11px;color:var(--muted);line-height:1.7">${numWithout.map(n=>`<span style="color:var(--warn)">⚠ ${n.num}</span> — <em>${n.surrounding.slice(0,60)}...</em><br>`).join('')}</div>` : '';
+  layers.push({key:'numbers',icon:'#',score:numScore,findings:numFindings,chips:[],blocks:[],bars:[],voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:numExtras});
+
+  // 13. IN-GROUP / OUT-GROUP
+  const ingroupScore = Math.min(100, r.inGroupRatio);
+  const ingroupWeWords = r.matched.ingroup_we.slice(0,10);
+  const ingroupTheyWords = r.matched.ingroup_they.slice(0,10);
+  const weTotal = r.weCount, theyTotal = r.theyCount;
+  const inGroupData = {weWords:ingroupWeWords, theyWords:ingroupTheyWords, weCount:weTotal, theyCount:theyTotal, ratio:r.inGroupRatio};
+  layers.push({key:'ingroup',icon:'⊕',score:ingroupScore,findings:[
+    f('◆',`${isNL?'WIJ-taal':isFR?'Langage NOUS':isDE?'WIR-Sprache':'WE-language'}: ${n(weTotal)} · ${isNL?'ZIJ-taal':isFR?'Langage ILS/EUX':isDE?'SIE-Sprache':'THEY-language'}: ${n(theyTotal)}`),
+    f('◆',`${isNL?'Tribale lading':isFR?'Charge tribale':isDE?'Tribale Ladung':'Tribal loading'}: ${n(r.inGroupRatio)}% ${isNL?'"zij"':isFR?'"eux"':isDE?'"sie"':'"they"'}`),
+    f(r.inGroupRatio > 50 ? '●' : '○', r.inGroupRatio > 50
+      ? `<strong>${isNL?'Sterke in-group/out-group verdeling':isFR?'Forte division in-group/out-group':isDE?'Starke In-group/Out-group-Teilung':'Strong in-group/out-group division'}</strong>`
+      : (isNL?'Lage tribale verdeling':isFR?'Faible division tribale':isDE?'Geringe tribale Teilung':'Low tribal division')),
+  ],chips:[],blocks:[],bars:[],voices:[],bubbles:[],heartbeat:[],ingroup:inGroupData,claimCards:[],extras:''});
+
+  // 14. MODALITY
+  const modalBars = [
+    {lbl:isNL?'Zeker':isFR?'Certain':isDE?'Sicher':'Certain',val:r.certaintyIndex,color:'#ff3c6e'},
+    {lbl:isNL?'Onzeker':isFR?'Incertain':isDE?'Unsicher':'Uncertain',val:100-r.certaintyIndex,color:'#00d4ff'},
+  ];
+  const modalDesc = r.certaintyIndex > 70
+    ? (isNL?'<strong>Hoge zekerheidsgraad</strong> — onzekere beweringen worden als vaststaand feit gepresenteerd.':isFR?'<strong>Indice de certitude élevé</strong> — des affirmations incertaines sont présentées comme des faits établis.':isDE?'<strong>Hoher Gewissheitsgrad</strong> — unsichere Behauptungen werden als feststehende Tatsachen präsentiert.':'<strong>High certainty index</strong> — uncertain claims are presented as established fact.')
+    : r.certaintyIndex > 40
+    ? (isNL?'Gemengde zekerheid — mix van feitelijke en speculatieve taal.':isFR?'Certitude mixte — mélange de langage factuel et spéculatif.':isDE?'Gemischte Gewissheit — Mischung aus faktischer und spekulativer Sprache.':'Mixed certainty — blend of factual and speculative language.')
+    : (isNL?'Voorzichtige taal — veel conditionelen en onzekerheidsmarkers.':isFR?'Langage prudent — beaucoup de conditionnels et marqueurs d\'incertitude.':isDE?'Vorsichtige Sprache — viele Konditionalia und Unsicherheitsmarker.':'Cautious language — many conditionals and uncertainty markers.');
+  const modalScore = r.certaintyIndex;
+  layers.push({key:'modality',icon:'≈',score:modalScore,findings:[
+    f('◆',`${isNL?'Zekerheidsindex':isFR?'Indice de certitude':isDE?'Gewissheitsindex':'Certainty index'}: ${n(r.certaintyIndex)}% · ${n(r.certainCount)} ${isNL?'zekere':isFR?'certains':isDE?'sichere':'certain'} · ${n(r.uncertainCount)} ${isNL?'onzekere':isFR?'incertains':isDE?'unsichere':'uncertain'} ${isNL?'markers':isFR?'marqueurs':isDE?'Marker':'markers'}`),
+    f('◆',modalDesc),
+  ],chips:[
+    ...r.matched.certain_modal.slice(0,8).map(w=>({t:w,c:'chip-modal-certain'})),
+    ...r.matched.uncertain_modal.slice(0,8).map(w=>({t:w,c:'chip-modal-uncertain'})),
+  ],blocks:[],bars:modalBars,voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 15. RHYTHM
+  const avgLen = r.totalWords / Math.max(r.totalSentences,1);
+  const rhythmScore = Math.min(100, Math.round(r.sentLengths.filter(l=>l<6).length / Math.max(r.sentLengths.length,1) * 200));
+  const shortCount = r.sentLengths.filter(l=>l<6).length;
+  const longCount = r.sentLengths.filter(l=>l>25).length;
+  layers.push({key:'rhythm',icon:'~',score:0,noScore:true,findings:[
+    f('◆',`${isNL?'Gem. zinslengte':isFR?'Longueur moyenne des phrases':isDE?'Durchschnittliche Satzlänge':'Avg sentence length'}: ${n(Math.round(avgLen))} ${L.words}`),
+    f('◆',`${n(shortCount)} ${isNL?'korte zinnen (<6 woorden)':isFR?'phrases courtes (<6 mots)':isDE?'kurze Sätze (<6 Wörter)':'short sentences (<6 words)'} · ${n(longCount)} ${isNL?'lange zinnen (>25 woorden)':isFR?'longues phrases (>25 mots)':isDE?'lange Sätze (>25 Wörter)':'long sentences (>25 words)'}`),
+    f('◆',isNL?'Korte zinnen versnellen en creëren urgentie. Wisselend ritme is een bewuste schrijftechniek.':isFR?'Les phrases courtes accélèrent et créent de l\'urgence. Le rythme variable est une technique d\'écriture consciente.':isDE?'Kurze Sätze beschleunigen und erzeugen Dringlichkeit. Wechselnder Rhythmus ist eine bewusste Schreibtechnik.':'Short sentences accelerate and create urgency. Varying rhythm is a deliberate writing technique.'),
+  ],chips:[],blocks:[],bars:[],voices:[],bubbles:[],heartbeat:r.sentLengths.slice(0,40),ingroup:null,claimCards:[],extras:''});
+
+  // 16. ANALOGIES
+  const analogyScore = Math.min(100, r.extremeMatches.length * 20 + r.analogyMatches.length * 5);
+  const analogyFindings = [
+    f('◆',`${n(r.analogyMatches.length)} ${isNL?'vergelijkingsmarkers':isFR?'marqueurs de comparaison':isDE?'Vergleichsmarker':'comparison markers'} · ${n(r.extremeMatches.length)} ${isNL?'extreme vergelijkingen':isFR?'comparaisons extrêmes':isDE?'extreme Vergleiche':'extreme comparisons'}`),
+    f(r.extremeMatches.length>0?'●':'○', r.extremeMatches.length>0
+      ? `<strong>${isNL?'Extreme vergelijkingen gevonden':isFR?'Comparaisons extrêmes trouvées':isDE?'Extreme Vergleiche gefunden':'Extreme comparisons found'}</strong> — ${isNL?'Hitler, nazi, holocaust, genocide vergelijkingen zijn een klassieke emotionele escalatietechniek.':isFR?'Les comparaisons Hitler, nazi, holocauste sont une technique classique d\'escalade émotionnelle.':isDE?'Hitler-, Nazi-, Holocaust-Vergleiche sind eine klassische emotionale Eskalationstechnik.':'Hitler, nazi, holocaust comparisons are a classic emotional escalation technique.'}`
+      : (isNL?'Geen extreme vergelijkingen gevonden':isFR?'Aucune comparaison extrême trouvée':isDE?'Keine extremen Vergleiche gefunden':'No extreme comparisons found')),
+  ];
+  layers.push({key:'analogy',icon:'≡',score:analogyScore,findings:analogyFindings,chips:[
+    ...r.extremeMatches.map(w=>({t:w,c:'chip-anger'})),
+    ...r.analogyMatches.map(w=>({t:w,c:'chip-vague'})),
+  ],blocks:[],bars:[],voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards:[],extras:''});
+
+  // 17. VERIFIABLE CLAIMS
+  const claimCards = r.claimSentences.map((s, i) => {
+    const q = encodeURIComponent(s.trim().slice(0, 80));
+    const q2 = encodeURIComponent(s.trim().slice(0, 50));
+    return {
+      num: i+1,
+      text: s.trim().slice(0,200),
+      links:[
+        {label:'Google Fact Check', url:`https://www.google.com/search?q=fact+check+${q}`},
+        {label:'Snopes', url:`https://www.snopes.com/search/?q=${q2}`},
+        {label:'Wikipedia', url:`https://en.wikipedia.org/w/index.php?search=${q2}`},
+        {label:'Statista', url:`https://www.statista.com/search/?q=${q2}`},
+        {label:'Scholar', url:`https://scholar.google.com/scholar?q=${q2}`},
+      ],
+    };
+  });
+  layers.push({key:'claims',icon:'⚑',score:0,noScore:true,findings:[
+    f('◆',`${n(claimCards.length)} ${isNL?'verificeerbare claims geïdentificeerd':isFR?'affirmations vérifiables identifiées':isDE?'überprüfbare Behauptungen identifiziert':'verifiable claims identified'}`),
+    f('◆',isNL?'De app oordeelt niet — de links leiden jou naar verificatiebronnen. Jij concludeert.':isFR?'L\'application ne juge pas — les liens vous mènent aux sources de vérification. Vous concluez.':isDE?'Die App urteilt nicht — die Links führen Sie zu Überprüfungsquellen. Sie schlussfolgern.':'The app does not judge — the links lead you to verification sources. You conclude.'),
+  ],chips:[],blocks:[],bars:[],voices:[],bubbles:[],heartbeat:[],ingroup:null,claimCards,extras:''});
+
+  return layers;
+}
+
+function getStructDesc(type) {
+  const d = {
+    'problem-solution':{en:'Defines a problem then presents a specific solution — often directs toward one answer.',nl:'Definieert een probleem en presenteert een oplossing — stuurt naar één antwoord.',fr:'Définit un problème puis présente une solution — oriente vers une réponse.',de:'Definiert ein Problem und präsentiert eine Lösung — lenkt zu einer Antwort.'},
+    'before-after':{en:'Contrasts a past state with the present — implies decline or progress.',nl:'Contrasteert verleden met heden — impliceert achteruitgang of vooruitgang.',fr:'Contraste un état passé avec le présent — implique déclin ou progrès.',de:'Kontrastiert Vergangenheit mit Gegenwart — impliziert Rückgang oder Fortschritt.'},
+    'hero-villain':{en:'Structures events around a protagonist and antagonist — moral binary framing.',nl:'Structureert rondom held en schurk — moreel binair frame.',fr:'Structure autour d\'un protagoniste et antagoniste — cadrage binaire moral.',de:'Strukturiert um Held und Bösewicht — moralisches binäres Framing.'},
+    'claim-evidence':{en:'Makes assertions supported by data — appears objective but selection matters.',nl:'Beweringen ondersteund door data — lijkt objectief maar selectie is bepalend.',fr:'Affirmations soutenues par des données — semble objectif mais la sélection compte.',de:'Behauptungen durch Daten gestützt — scheint objektiv, aber die Auswahl ist entscheidend.'},
+    'listicle':{en:'Enumerated structure — creates impression of completeness while potentially omitting alternatives.',nl:'Opgesomde structuur — wekt indruk van volledigheid terwijl alternatieven ontbreken.',fr:'Structure énumérée — crée une impression d\'exhaustivité.',de:'Aufzählungsstruktur — erweckt Eindruck der Vollständigkeit.'},
+    'narrative-flow':{en:'Flowing narrative — emotional engagement over logical argumentation.',nl:'Vloeiend narratief — emotionele betrokkenheid boven logische argumentatie.',fr:'Récit fluide — engagement émotionnel plutôt qu\'argumentation logique.',de:'Fließende Erzählung — emotionales Engagement über logische Argumentation.'},
+  };
+  return (d[type]||d['narrative-flow'])[currentLang]||'';
+}
+
+// ─── RENDER ─────────────────────────────────────────
+function renderLayers(layers) {
+  const container = document.getElementById('layer-cards');
+  const L = UI[currentLang];
+  layers.forEach((layer, i) => {
+    const card = document.createElement('div');
+    card.className = 'layer-card';
+    const sc = layer.noScore ? null : (layer.score < 33 ? {cls:'score-low',lbl:L.scoreLow} : layer.score < 66 ? {cls:'score-med',lbl:L.scoreMed} : {cls:'score-high',lbl:L.scoreHigh});
+    let h = `<div class="layer-header">
+      <span class="layer-icon">${layer.icon}</span>
+      <span class="layer-title">${L.layers[layer.key]||layer.key}</span>
+      ${sc ? `<span class="layer-score ${sc.cls}">${sc.lbl} ${layer.score}%</span>` : ''}
+    </div>`;
+
+    // Structure blocks
+    if (layer.blocks && layer.blocks.length > 0) {
+      const bw = Math.max(14, Math.floor(760/layer.blocks.length));
+      h += `<div class="struct-blocks">`;
+      layer.blocks.forEach(b => { h += `<div class="struct-block" style="background:${b.color};width:${bw}px" title="${b.l}"></div>`; });
+      h += `</div><div style="font-family:var(--mono);font-size:8px;color:var(--dim);margin-bottom:8px;display:flex;gap:12px;flex-wrap:wrap">
+        <span style="color:#ff3c6e">■ ${currentLang==='nl'?'Angst/Urgentie':currentLang==='fr'?'Peur/Urgence':currentLang==='de'?'Angst/Dringlichkeit':'Fear/Urgency'}</span>
+        <span style="color:#ffb347">■ ${currentLang==='nl'?'Woede':currentLang==='fr'?'Colère':currentLang==='de'?'Wut':'Anger'}</span>
+        <span style="color:#c8ff00">■ ${currentLang==='nl'?'Hoop':currentLang==='fr'?'Espoir':currentLang==='de'?'Hoffnung':'Hope'}</span>
+        <span style="color:#c084fc">■ ${currentLang==='nl'?'Vijand':currentLang==='fr'?'Ennemi':currentLang==='de'?'Feind':'Enemy'}</span>
+        <span style="color:#00d4ff">■ ${currentLang==='nl'?'Vage autoriteit':currentLang==='fr'?'Autorité vague':currentLang==='de'?'Vage Autorität':'Vague authority'}</span>
+        <span style="color:#1e1e32;background:#2a2a42;padding:0 3px">■ ${currentLang==='nl'?'Neutraal':currentLang==='fr'?'Neutre':currentLang==='de'?'Neutral':'Neutral'}</span>
+      </div>`;
+    }
+
+    // Findings
+    layer.findings.forEach(f => { h += `<div class="finding"><span class="finding-icon">${f.icon}</span><span class="finding-text">${f.text}</span></div>`; });
+
+    // Voices
+    if (layer.voices && layer.voices.length > 0) {
+      const max = Math.max(...layer.voices.map(v=>v.count));
+      layer.voices.forEach(v => {
+        h += `<div class="voice-item"><span class="voice-name">${v.name}</span><div class="voice-bar"><div class="voice-fill" style="width:${Math.round(v.count/max*100)}%"></div></div><span class="voice-count">${v.count}×</span></div>`;
+      });
+    }
+
+    // Bars
+    if (layer.bars && layer.bars.length > 0) {
+      h += `<div class="bar-meter">`;
+      layer.bars.forEach(b => { h += `<div class="bar-row"><span class="bar-label">${b.lbl}</span><div class="bar-track"><div class="bar-fill" style="width:${b.val}%;background:${b.color}"></div></div><span class="bar-val">${b.val}%</span></div>`; });
+      h += `</div>`;
+    }
+
+    // Bubbles (repetition)
+    if (layer.bubbles && layer.bubbles.length > 0) {
+      h += `<div class="bubble-cloud">`;
+      layer.bubbles.forEach(b => {
+        const bg = `rgba(200,255,0,${b.opacity * 0.15})`;
+        h += `<div class="bubble" style="background:${bg};border:1px solid rgba(200,255,0,${b.opacity*0.3});font-size:${Math.min(14, b.size/2 + 8)}px;opacity:${0.6+b.opacity*0.4}">
+          ${b.word} <span style="color:var(--accent);margin-left:4px;font-size:10px">${b.count}×</span>
+        </div>`;
+      });
+      h += `</div>`;
+    }
+
+    // Heartbeat (rhythm)
+    if (layer.heartbeat && layer.heartbeat.length > 0) {
+      const maxH = Math.max(...layer.heartbeat);
+      h += `<div class="heartbeat">`;
+      layer.heartbeat.forEach(len => {
+        const height = Math.max(3, Math.round((len/maxH)*36));
+        const color = len < 6 ? '#ff3c6e' : len > 25 ? '#c084fc' : '#00d4ff';
+        h += `<div class="hb-bar" style="height:${height}px;background:${color}"></div>`;
+      });
+      h += `</div><div style="font-family:var(--mono);font-size:8px;color:var(--dim);display:flex;gap:12px">
+        <span style="color:#ff3c6e">■ ${currentLang==='nl'?'Kort (<6)':currentLang==='fr'?'Court (<6)':currentLang==='de'?'Kurz (<6)':'Short (<6)'}</span>
+        <span style="color:#00d4ff">■ ${currentLang==='nl'?'Gemiddeld':currentLang==='fr'?'Moyen':currentLang==='de'?'Mittel':'Medium'}</span>
+        <span style="color:#c084fc">■ ${currentLang==='nl'?'Lang (>25)':currentLang==='fr'?'Long (>25)':currentLang==='de'?'Lang (>25)':'Long (>25)'}</span>
+      </div>`;
+    }
+
+    // In-group display
+    if (layer.ingroup) {
+      const ig = layer.ingroup;
+      const total = Math.max(1, ig.weCount + ig.theyCount);
+      h += `<div class="ingroup-display">
+        <div class="ingroup-side ingroup-we">
+          <div class="ingroup-label">${currentLang==='nl'?'WIJ':currentLang==='fr'?'NOUS':currentLang==='de'?'WIR':'WE'} ${ig.weCount}×</div>
+          <div style="height:6px;background:rgba(200,255,0,.15);border-radius:3px;margin-bottom:8px;overflow:hidden"><div style="height:100%;width:${Math.round(ig.weCount/total*100)}%;background:var(--accent);border-radius:3px"></div></div>
+          <div class="ingroup-words">${ig.weWords.map(w=>`<span class="ingroup-word">${w}</span>`).join('')}</div>
+        </div>
+        <div class="ingroup-side ingroup-they">
+          <div class="ingroup-label">${currentLang==='nl'?'ZIJ':currentLang==='fr'?'EUX':currentLang==='de'?'SIE':'THEY'} ${ig.theyCount}×</div>
+          <div style="height:6px;background:rgba(255,60,110,.15);border-radius:3px;margin-bottom:8px;overflow:hidden"><div style="height:100%;width:${Math.round(ig.theyCount/total*100)}%;background:var(--accent2);border-radius:3px"></div></div>
+          <div class="ingroup-words">${ig.theyWords.map(w=>`<span class="ingroup-word">${w}</span>`).join('')}</div>
+        </div>
+      </div>`;
+    }
+
+    // Chips
+    if (layer.chips && layer.chips.length > 0) {
+      h += `<div class="chips">`;
+      layer.chips.forEach(c => { h += `<span class="chip ${c.c}">${c.t}</span>`; });
+      h += `</div>`;
+    }
+
+    // Extras
+    if (layer.extras) h += layer.extras;
+
+    // Claim cards
+    if (layer.claimCards && layer.claimCards.length > 0) {
+      layer.claimCards.forEach(c => {
+        h += `<div class="claim-card">
+          <div class="claim-num">${currentLang==='nl'?'CLAIM':currentLang==='fr'?'AFFIRMATION':currentLang==='de'?'BEHAUPTUNG':'CLAIM'} #${c.num}</div>
+          <div class="claim-text">"${c.text}${c.text.length >= 200 ? '...' : ''}"</div>
+          <div class="claim-links">${c.links.map(l=>`<a href="${l.url}" target="_blank" class="claim-link">${l.label} →</a>`).join('')}</div>
+        </div>`;
+      });
+    }
+
+    card.innerHTML = h;
+    container.appendChild(card);
+    setTimeout(() => card.classList.add('visible'), i * 100 + 80);
+  });
+
+  // Show conclude
+  setTimeout(() => {
+    const cs = document.getElementById('conclude-section');
+    cs.style.opacity = '0';
+    cs.style.transition = 'opacity .5s';
+    setTimeout(() => cs.style.opacity = '1', 50);
+  }, layers.length * 100 + 300);
+}
+
+// ─── MAIN ANALYSE ────────────────────────────────────
+function analyse() {
+  const text = document.getElementById('input-text').value.trim();
+  if (text.length < 50) { showToast(currentLang==='nl'?'Tekst te kort':currentLang==='fr'?'Texte trop court':currentLang==='de'?'Text zu kurz':'Text too short'); return; }
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('layer-cards').innerHTML = '';
+  document.getElementById('verdict-section').classList.remove('show');
+  ['cb-neutral','cb-guided','cb-manipulated'].forEach(id => document.getElementById(id).classList.remove('selected'));
+  document.getElementById('progress-wrap').style.display = 'block';
+  document.getElementById('btn-analyse').disabled = true;
+  document.getElementById('btn-analyse').textContent = UI[currentLang].btnAnalysing;
+  userChoice = null;
+  let p = 0;
+  const iv = setInterval(() => { p = Math.min(p+8,92); document.getElementById('progress-fill').style.width = p+'%'; }, 60);
+  setTimeout(() => {
+    lastResult = runAnalysis(text);
+    const layers = buildAllLayers(lastResult, text);
+    clearInterval(iv);
+    document.getElementById('progress-fill').style.width = '100%';
+    setTimeout(() => {
+      document.getElementById('progress-wrap').style.display = 'none';
+      document.getElementById('results').style.display = 'block';
+      renderLayers(layers);
+      document.getElementById('btn-analyse').disabled = false;
+      document.getElementById('btn-analyse').textContent = UI[currentLang].btnAnalyse;
+    }, 300);
+  }, 600);
+}
+
+function userConcludes(choice) {
+  userChoice = choice;
+  ['cb-neutral','cb-guided','cb-manipulated'].forEach(id => document.getElementById(id).classList.remove('selected'));
+  document.getElementById('cb-'+choice).classList.add('selected');
+  setTimeout(showVerdict, 450);
+}
+
+function showVerdict() {
+  if (!lastResult) return;
+  const L = UI[currentLang];
+  const r = lastResult;
+  const vKey = r.manipScore < 30 ? 'neutral' : r.manipScore < 60 ? 'guided' : 'manip';
+  const vd = L.verdict[vKey];
+  const colorCls = vKey === 'neutral' ? 'c-neutral' : vKey === 'guided' ? 'c-guided' : 'c-manip';
+  document.getElementById('verdict-icon').textContent = vd.icon;
+  document.getElementById('verdict-title').textContent = vd.title;
+  document.getElementById('verdict-score-big').className = 'verdict-score-big ' + colorCls;
+  document.getElementById('verdict-score-big').textContent = r.manipScore;
+  document.getElementById('verdict-body').textContent = vd.body;
+  const match = userChoice === vKey || (userChoice === 'neutral' && vKey === 'neutral') || (userChoice === 'guided' && vKey === 'guided') || (userChoice === 'manipulated' && vKey === 'manip');
+  const compareText = match
+    ? `✓ ${currentLang==='nl'?'Jouw conclusie en de mechanische analyse zijn het eens.':currentLang==='fr'?"Votre conclusion et l'analyse mécanique sont d'accord.":currentLang==='de'?'Ihre Schlussfolgerung und die mechanische Analyse stimmen überein.':'Your conclusion and the mechanical analysis agree.'}`
+    : `◈ ${currentLang==='nl'?`Jij concludeerde "${userChoice}" — de analyse zegt "${vKey}". Interessant verschil. Welke lagen overtuigden jou meer?`:currentLang==='fr'?`Vous avez conclu "${userChoice}" — l'analyse dit "${vKey}". Différence intéressante.`:currentLang==='de'?`Sie schlossen auf "${userChoice}" — die Analyse sagt "${vKey}". Interessanter Unterschied.`:`You concluded "${userChoice}" — the analysis says "${vKey}". Interesting difference. Which layers convinced you more?`}`;
+  document.getElementById('verdict-compare').innerHTML = `<strong>${compareText}</strong>`;
+  const vs = document.getElementById('verdict-section');
+  vs.classList.add('show');
+  vs.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ─── UI ──────────────────────────────────────────────
+function onInput() {
+  const text = document.getElementById('input-text').value;
+  const words = text.trim().split(/\s+/).filter(w=>w.length>0).length;
+  document.getElementById('char-count').textContent = words + ' ' + UI[currentLang].words;
+  document.getElementById('btn-analyse').disabled = words < 10;
+}
+
+function clearAll() {
+  document.getElementById('input-text').value = '';
+  document.getElementById('char-count').textContent = '0 ' + UI[currentLang].words;
+  document.getElementById('btn-analyse').disabled = true;
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('layer-cards').innerHTML = '';
+  document.getElementById('verdict-section').classList.remove('show');
+  lastResult = null; userChoice = null;
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  applyUI();
+}
+
+function applyUI() {
+  const L = UI[currentLang];
+  document.getElementById('logo-sub').textContent = L.logoSub;
+  document.getElementById('tip-title').textContent = L.tipTitle;
+  document.getElementById('tip-text').innerHTML = L.tipText;
+  document.getElementById('lbl-input').childNodes[0].textContent = L.lblInput + ' ';
+  document.getElementById('btn-clear').textContent = L.btnClear;
+  document.getElementById('btn-analyse').textContent = L.btnAnalyse;
+  document.getElementById('conclude-title').textContent = L.concludeTitle;
+  document.getElementById('conclude-sub').textContent = L.concludeSub;
+  document.getElementById('cb-neutral').textContent = L.cbNeutral;
+  document.getElementById('cb-guided').textContent = L.cbGuided;
+  document.getElementById('cb-manipulated').textContent = L.cbManipulated;
+  document.getElementById('privacy-text').textContent = L.privacyText;
+  const wc = document.getElementById('char-count').textContent;
+  document.getElementById('char-count').textContent = wc.split(' ')[0] + ' ' + L.words;
+  const placeholders = {en:'Paste your text here — article, transcript, speech, post...',nl:'Plak je tekst hier — artikel, transcript, speech, post...',fr:'Collez votre texte ici — article, transcription, discours, post...',de:'Fügen Sie Ihren Text hier ein — Artikel, Transkript, Rede, Beitrag...'};
+  document.getElementById('input-text').placeholder = placeholders[currentLang] || placeholders.en;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.addEventListener('DOMContentLoaded', applyUI);
+</script>
+</body>
+</html>
